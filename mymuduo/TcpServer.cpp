@@ -14,7 +14,7 @@ TcpServer::TcpServer(
     : loop_(loop)
     , ipPort_(listenAddr.toIpPort())
     , name_(nameArg)
-    , acceptor_(new Acceptor(loop, listenAddr, option=kReusePort))
+    , acceptor_(new Acceptor(loop, listenAddr, option==kReusePort))
 {
 
 }

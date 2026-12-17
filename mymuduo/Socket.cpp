@@ -3,9 +3,25 @@
 
 #include <unistd.h>
 #include <netinet/tcp.h>
+#include "Logger.h"
 
 Socket::~Socket() {
     close(sockfd_);
+}
+
+void Socket::listen() {
+    if (0 != ::listen(sockfd_, 10)) {
+        LOG_FATAL("listen sockfd: %d fail\n", sockfd_);
+    }
+}
+int Socket::accept(InetAddress* peerAddr) {
+    sockaddr_in addr{};
+    socklen_t len = sizeof(addr);
+    int connfd = accept4(sockfd_, (sockaddr*)&addr, &len, SOCK_NONBLOCK | SOCK_CLOEXEC);
+    if (-1 != connfd) {
+        peerAddr->setSockAddrInet(addr);
+    }
+    return connfd;
 }
 
 void Socket::bindAddress(const InetAddress& localAddr) {

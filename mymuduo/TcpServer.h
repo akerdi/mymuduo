@@ -2,12 +2,12 @@
 
 #include "noncopyable.h"
 #include "EventLoop.h"
-#include "Acceptor.h"
 #include "InetAddress.h"
 
 #include <string>
 #include <memory>
 
+class Acceptor;
 class TcpServer : noncopyable {
 public:
     enum Option { kNoReusePort, kReusePort };
@@ -17,8 +17,7 @@ public:
         const std::string& nameArg,
         Option option=kNoReusePort
     );
-    ~TcpServer();
-
+    virtual ~TcpServer();
 
 protected:
 

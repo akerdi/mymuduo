@@ -2,6 +2,7 @@
 
 #include "noncopyable.h"
 #include "Socket.h"
+#include "Channel.h"
 
 #include <functional>
 
@@ -20,10 +21,17 @@ public:
 
     void setNewConnectionCallback(const NewConnectionCallback& cb) { newConnectionCallback_ = cb; }
     bool listenning() const { return listenning_; }
+    void listen();
+
+    Channel& getChannel() { return acceptChannel_; }
 
 protected:
+
+    void handleRead();
+
     EventLoop* loop_;
     Socket acceptSocket_;
+    Channel acceptChannel_;
     NewConnectionCallback newConnectionCallback_;
     bool listenning_;
 };

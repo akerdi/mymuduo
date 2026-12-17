@@ -1,4 +1,4 @@
-# TcpServer
+# Basic1
 
 TcpServer 为对外暴露的类, 客户根据这个类来获取Tcp服务.
 
@@ -97,9 +97,13 @@ TcpServer::TcpServer(
 
 可以看到, TcpServer 管理acceptor 的生命周期.
 
+这里使用`new Acceptor` 而不是用栈对象, 原因是Acceptor 在头文件 不用`#include`, 可以直接使用 `class Acceptor;` 声明就好了
+
 ## 示例
 
-./build/examples/TcpServer000_test
+        ./build/examples/InetAddress_test
+
+        ./build/examples/TcpServer000_test
 
 ## 总结
 
