@@ -6,26 +6,31 @@
 #include "Acceptor.h"
 #include "Timestamp.h"
 #include "Logger.h"
+#include "Channel.h"
 
-class TcpServerExtends : public TcpServer {
+#include <memory>
+
+template<class T>
+class TcpServerExtends : public TcpServer<T> {
 public:
+    using Option = typename TcpServer<T>::Option;
     TcpServerExtends(
         EventLoop* loop,
         const InetAddress& listenAddr,
         const std::string& nameArg,
-        Option option=kNoReusePort
+        Option option=TcpServer<T>::kNoReusePort
     )
-        : TcpServer(loop, listenAddr, nameArg, option)
+        : TcpServer<T>(loop, listenAddr, nameArg, option)
     {
 
     }
-    Acceptor* getAcceptor() { return acceptor_.get(); }
+    Acceptor<T>* getAcceptor() { return TcpServer<T>::acceptor_.get(); }
 };
 
 void test() {
     EventLoop loop;
     InetAddress address(18000);
-    TcpServerExtends server(&loop, address, "tcpserver");
+    TcpServerExtends<Channel> server(&loop, address, "tcpserver");
     server.getAcceptor()->listen();
     LOG_INFO("server listenning on port: %d", 18000);
 

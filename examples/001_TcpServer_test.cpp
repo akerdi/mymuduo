@@ -1,6 +1,7 @@
 #include <iostream>
 
 #include "TcpServer.h"
+#include "Channel.h"
 
 
 void test() {
