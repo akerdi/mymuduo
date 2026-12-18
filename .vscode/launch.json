@@ -8,7 +8,7 @@
         "name": "(gdb) Launch TcpServer001_test",
         "type": "cppdbg",
         "request": "launch",
-        "program": "${workspaceFolder}/build/examples/TcpServer000_test",
+        "program": "${workspaceFolder}/build/examples/Listen_test",
         "args": [],
         "stopAtEntry": false,
         "cwd": "${fileDirname}",

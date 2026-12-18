@@ -38,9 +38,8 @@ void Channel::handleEvent(Timestamp receiveTime) {
 }
 
 void Channel::remove() {
-    // TODO
     // Channel 通过EventLoop 执行删除自身
-    // loop_->updateChannel(this);
+    loop_->updateChannel(this);
 }
 void Channel::tie(const std::shared_ptr<void>& obj) {
     tie_ = obj;
@@ -48,9 +47,8 @@ void Channel::tie(const std::shared_ptr<void>& obj) {
 }
 
 void Channel::update() {
-    // TODO
     // Channel 通过EventLoop -> Poller 执行申请更新 fd_ 的事件状态
-    // loop_->updateChannel(this);
+    loop_->updateChannel(this);
 }
 void Channel::handleEventWithGuard(Timestamp receiveTime) {
     LOG_INFO("channel handleEvent revent: %d", revents_);
