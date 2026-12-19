@@ -21,8 +21,34 @@ EpollPoller::~EpollPoller() {
 }
 
 Timestamp EpollPoller::poll(int timeout, ChannelList* activeChannels) {
+    LOG_INFO("func=%s => fd total count: %lu", __FUNCTION__, channels_.size());
+    int numEvents = epoll_wait(epollfd_, events_.data(), static_cast<int>(events_.size()), timeout);
+    int saveErrno = errno;
     Timestamp now(Timestamp::now());
+    if (numEvents > 0) {
+        LOG_INFO("%d events happended", numEvents);
+        fillActiveChannels(numEvents, activeChannels);
+        // 判断是否扩容events_ 大小
+        if (numEvents == events_.size()) {
+            events_.resize(events_.size() * 2);
+        }
+    } else if (numEvents == 0) {
+        LOG_DEBUG("%s epoll_wait timeout!", __FUNCTION__);
+    } else {
+        if (saveErrno != EINTR) {
+            errno = saveErrno;
+            LOG_ERROR("EpollPoller::poll() error(%d)!", errno);
+        }
+    }
     return now;
+}
+
+void EpollPoller::fillActiveChannels(int numEvents, ChannelList* activeChannels) const {
+    for (int i = 0; i < numEvents; i++) {
+        Channel* channel = static_cast<Channel*>(events_[i].data.ptr);
+        channel->set_revents(events_[i].events);
+        activeChannels->push_back(channel);
+    }
 }
 
 void EpollPoller::updateChannel(Channel* channel) {

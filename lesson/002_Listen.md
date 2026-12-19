@@ -1,20 +1,68 @@
 # Listen
 
-本章实现服务端socket 的listen 接口, 并且支持基础的Accept 功能.
+本章实现服务端socket 的listen 接口
 
-Listen 启动, 意味着服务器正式启动被调用`server.start`, 而accept 则是调用`loop.loop()` 实现:
+<!-- 并且支持基础的Accept 功能. -->
+
+Listen 启动, 意味着服务器正式启动被调用`server.start` <!--而accept 则是调用`loop.loop()` 实现 -->:
 
 ```cpp
 EventLoop loop;
-TcpServer server(&loop, ...);
+TcpServerv2 server(&loop, ...);
 
 server.start();
-loop.loop();
 ```
 
-要完成下方的listen 和accept, 需要先实现EpollPoller, 也就是epoll 事件封装类, 也可以跳过这张直接跳转至对应实现:
+要完成下方的listen , 实际只要实现TcpServerv2 的start 函数 - 引导acceptor 执行listen 即可完成:
 
-[Listen](#listen)
+```cpp
+void Acceptor::listen() {
+    listenning_ = true;
+    acceptSocket_.listen();
+    acceptChannel_.enableReading();
+}
+```
+
+Acceptor 引导属性socket 执行listen 执行监听, 此时真正开启了监听(上一章仅实现bind 绑定到操作系统的端口port 中, 测试例子自身模拟了 该调度过程)
+
+本章中的start 函数要配合多线程来讲, 目前就单线程简单实现:
+
+## TcpServerv2
+
+TcpServerv2 is-a 继承于 TcpServer, 提供 `void(*TcpServerv2::start)()` 用于启动listen:
+
+```cpp
+void TcpServerv2::start() {
+    if (started_++ == 0) {
+        TcpServer::acceptor_->listen();
+    }
+}
+```
+
+- started_ 为atomic 声明变量, 所以他只走一次, 第二次就该是 非0
+- 这里直接acceptor_->listen(), 暂时不管多线程 - 目前上下文都是同一个线程, 简化学习(多线程那一章时会补全这块逻辑)
+
+## Listen
+
+示例可以查看 ./build/examples/Listen_test
+
+为了防止启动后, 主线程直接终止, 所以示例和上一个示例一样, 卡住主线程做循环处理.
+
+![listen](../.assets/listen.png)
+
+本章完结...
+
+
+---
+---
+---
+
+为了下一章铺垫, 增加Poller 和EpollPoller 的讲解.
+
+Poller 类负责epoll 相关函数调用,
+
+- 由Eventloop 居中调度将Channel 需求转到Poller
+- Poller 有回调, 同样由eventloop 居中调度往Channel 发送, 转到对应响应方
 
 ## Poller And EpollPoller
 
@@ -85,6 +133,19 @@ void EpollPoller::removeChannel(Channel* channel) {
     }
     channel->set_index(Channel::kNew);
 }
+void EpollPoller::update(int operation, Channel* channel) {
+    epoll_event event{};
+    event.data.ptr = channel;
+    event.events = channel->events();
+
+    if (epoll_ctl(epollfd_, operation, channel->fd(), &event) < 0) {
+        if (operation == EPOLL_CTL_DEL) {
+            LOG_ERROR("epoll_ctl del error: %d\n", errno);
+        } else {
+            LOG_FATAL("epoll_ctl %d error: %d\n", operation, errno);
+        }
+    }
+}
 ```
 
 + 更新
@@ -99,26 +160,4 @@ void EpollPoller::removeChannel(Channel* channel) {
     - 从channels_ Map 中删除
     - 执行EPOLL_CTL_DEL 中删除该channel
     - Channel 更新为 kNew 状态
-
-## TcpServerv2
-
-TcpServerv2 is-a 继承于 TcpServer, 提供 `void(*TcpServerv2::start)()` 用于启动listen:
-
-```cpp
-void TcpServerv2::start() {
-    if (started_++ == 0) {
-        TcpServer::acceptor_->listen();
-    }
-}
-```
-
-- started_ 为atomic 声明变量, 所以他只走一次, 第二次就该是 非0
-- 这里直接acceptor_->listen(), 暂时不管多线程 - 目前上下文都是同一个线程, 简化学习(多线程那一章时会补全这块逻辑)
-
-## Listen
-
-示例可以查看 ./build/examples/Listen_test
-
-为了防止启动后, 主线程直接终止, 所以示例和上一个示例一样, 卡住主线程做循环处理.
-
 

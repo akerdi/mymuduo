@@ -16,9 +16,14 @@ TcpServer::TcpServer(
     , name_(nameArg)
     , acceptor_(new Acceptor(loop, listenAddr, option==kReusePort))
 {
+    acceptor_->setNewConnectionCallback([](int sockfd, const InetAddress&) {
+
+    });
 
 }
 TcpServer::~TcpServer() {
 
 }
+
+
 

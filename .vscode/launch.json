@@ -4,11 +4,11 @@
     // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
-    {
-        "name": "(gdb) Launch TcpServer001_test",
+        {
+        "name": "(gdb) Launch LoopAndAccept_test",
         "type": "cppdbg",
         "request": "launch",
-        "program": "${workspaceFolder}/build/examples/Listen_test",
+        "program": "${workspaceFolder}/build/examples/LoopAndAccept_test",
         "args": [],
         "stopAtEntry": false,
         "cwd": "${fileDirname}",
@@ -28,6 +28,31 @@
             }
         ],
         "preLaunchTask": "build"
-    }
+        },
+        {
+            "name": "(gdb) Launch TcpServer001_test",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/examples/Listen_test",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${fileDirname}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set Disassembly Flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "build"
+        }
     ]
 }
