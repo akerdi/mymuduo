@@ -6,6 +6,7 @@
 #include "Logger.h"
 
 Socket::~Socket() {
+    LOG_INFO("Socket(%d) dtor...", sockfd_);
     close(sockfd_);
 }
 
@@ -22,6 +23,12 @@ int Socket::accept(InetAddress* peerAddr) {
         peerAddr->setSockAddrInet(addr);
     }
     return connfd;
+}
+
+void Socket::shutdownWrite() {
+    if (shutdown(sockfd_, SHUT_WR) < 0) {
+        LOG_ERROR("shutdownWrite error");
+    }
 }
 
 void Socket::bindAddress(const InetAddress& localAddr) {

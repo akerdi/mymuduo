@@ -9,7 +9,7 @@ TcpServer::TcpServer(
     EventLoop* loop,
     const InetAddress& listenAddr,
     const std::string& nameArg,
-    Option option
+    TcpServerOption option
 )
     : loop_(loop)
     , ipPort_(listenAddr.toIpPort())

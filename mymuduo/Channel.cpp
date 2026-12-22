@@ -20,7 +20,7 @@ Channel::Channel(EventLoop* loop, int fd)
 }
 
 Channel::~Channel() {
-
+    LOG_INFO("Channel(%d) dtor...", fd_);
 }
 
 void Channel::handleEvent(Timestamp receiveTime) {
@@ -39,7 +39,7 @@ void Channel::handleEvent(Timestamp receiveTime) {
 
 void Channel::remove() {
     // Channel 通过EventLoop 执行删除自身
-    loop_->updateChannel(this);
+    loop_->removeChannel(this);
 }
 void Channel::tie(const std::shared_ptr<void>& obj) {
     tie_ = obj;

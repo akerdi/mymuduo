@@ -11,7 +11,7 @@ public:
         EventLoop* loop,
         const InetAddress& listenAddr,
         const std::string& nameArg,
-        Option option=kNoReusePort
+        TcpServerOption option=kNoReusePort
     )
         : TcpServerv2(loop, listenAddr, nameArg, option)
     {

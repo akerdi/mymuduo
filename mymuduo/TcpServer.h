@@ -7,15 +7,16 @@
 #include <string>
 #include <memory>
 
+enum TcpServerOption { kNoReusePort, kReusePort };
+
 class Acceptor;
 class TcpServer : noncopyable {
 public:
-    enum Option { kNoReusePort, kReusePort };
     TcpServer(
         EventLoop* loop,
         const InetAddress& listenAddr,
         const std::string& nameArg,
-        Option option=kNoReusePort
+        TcpServerOption option=kNoReusePort
     );
     virtual ~TcpServer();
 

@@ -10,6 +10,7 @@ mymuduo 是学习 muduo 库的学习项目.
 + [lesson 001](./lesson/001_Basic2.md)
 + [lesson 002](./lesson/002_Listen.md)
 + [lesson 003](./lesson/003_LoopAndAccept.md)
++ [lesson 004](./lesson/004_ConnectionReadAndCloseWithRW.md)
 
 ## ref
 
