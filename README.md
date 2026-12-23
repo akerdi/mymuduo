@@ -11,6 +11,7 @@ mymuduo 是学习 muduo 库的学习项目.
 + [lesson 002](./lesson/002_Listen.md)
 + [lesson 003](./lesson/003_LoopAndAccept.md)
 + [lesson 004](./lesson/004_ConnectionReadAndCloseWithRW.md)
++ [lesson 005](./lesson/005_EventLoop_wakeup.md)
 
 ## ref
 

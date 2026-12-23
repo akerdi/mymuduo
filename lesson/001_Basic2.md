@@ -33,7 +33,7 @@ private:
     // Channel 生命状态记录
     Index index_;
 
-    // 用来观察自己是否还存在
+    // 用来观察绑定对象是否还存在
     std::weak_ptr<void> tie_;
     bool tied_;
 };
