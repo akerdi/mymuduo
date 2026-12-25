@@ -1,4 +1,5 @@
 #include <iostream>
+#include <signal.h>
 
 #include "TcpServerv4.h"
 #include "Acceptor.h"
@@ -56,13 +57,28 @@ private:
     EventLoop* loop_;
 };
 
+int addsig(int sig, void(*handler)(int)) {
+    struct sigaction sa{};
+    sa.sa_handler = handler;
+    sigfillset(&sa.sa_mask);
+
+    int ret = sigaction(sig, &sa, NULL);
+    return ret;
+}
+EventLoopv2* loop_;
+void sig_handler(int sig) {
+    std::cout << __FUNCTION__ << " - signal::: " << sig << std::endl;
+    loop_->quit();
+}
+
 
 void testv4() {
     using namespace std;
 
-    cout << "Connect and close" << endl;
+    addsig(SIGINT, sig_handler);
 
     EventLoopv2 loop;
+    loop_ = &loop;
     InetAddress address(18000);
     EchoServer<TcpServerv4> server(&loop, address, "tcpServer");
     server.setThreadNum(3);
@@ -70,7 +86,8 @@ void testv4() {
 
     LOG_INFO("server start on port: %d", 18000);
 
-    loop.loop();
+    loop.loop(); // <-
+    /* -> */ LOG_DEBUG("loop quiting...");
 }
 
 void testv3() {
