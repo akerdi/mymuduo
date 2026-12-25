@@ -4,6 +4,7 @@
 #include "TcpServerv2.h"
 #include "Logger.h"
 #include "Acceptor.h"
+#include "EventLoop.h"
 
 class TcpServerExtends : public TcpServerv2 {
 public:

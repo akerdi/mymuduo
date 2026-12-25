@@ -6,6 +6,7 @@
 #include "Acceptor.h"
 #include "Timestamp.h"
 #include "Logger.h"
+#include "EventLoop.h"
 
 class TcpServerExtends : public TcpServer {
 public:

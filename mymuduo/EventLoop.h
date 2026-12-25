@@ -2,11 +2,13 @@
 
 #include "noncopyable.h"
 #include "Timestamp.h"
+#include "CurrentThread.h"
 
 #include <memory>
 #include <atomic>
 #include <vector>
 #include <mutex>
+#include <functional>
 
 class Channel;
 class Poller;
@@ -15,15 +17,16 @@ public:
     using Functor = std::function<void()>;
 
     EventLoop();
-    ~EventLoop();
+    virtual ~EventLoop();
 
     void loop();
 
     void quit();
 
     Timestamp pollReturnTime() const { return pollReturnTime_; }
+    virtual void runInLoop(Functor cb) {};
     // 外部加入额外任务的生成者方法
-    void queueInLoop(Functor cb);
+    virtual void queueInLoop(Functor cb);
     void wakeup();
 
     // EventLoop => Poller方法

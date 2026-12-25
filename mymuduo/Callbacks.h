@@ -8,6 +8,9 @@
 class TcpConnection;
 using TcpConnectionPtr = std::shared_ptr<TcpConnection>;
 
+class EventLoop;
+using ThreadInitCallback = std::function<void(EventLoop*)>;
+
 namespace mymuduo {
     namespace Callbacks {
 

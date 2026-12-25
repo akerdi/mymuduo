@@ -18,7 +18,7 @@ public:
 
     }
     virtual ~TcpServerv2() {}
-    void start();
+    virtual void start();
 
 protected:
 

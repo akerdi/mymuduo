@@ -1,7 +1,6 @@
 #pragma once
 
 #include "noncopyable.h"
-#include "EventLoop.h"
 #include "InetAddress.h"
 
 #include <string>
@@ -9,6 +8,7 @@
 
 enum TcpServerOption { kNoReusePort, kReusePort };
 
+class EventLoop;
 class Acceptor;
 class TcpServer : noncopyable {
 public:

@@ -1,10 +1,12 @@
 #include <iostream>
 
-#include "TcpServerv3.h"
+#include "TcpServerv4.h"
 #include "Acceptor.h"
 #include "Logger.h"
 #include "TcpConnection.h"
+#include "EventLoopv2.h"
 
+template<class T>
 class EchoServer {
 public:
     EchoServer(
@@ -23,6 +25,9 @@ public:
             Timestamp time) {
                 this->onMessage(conn, buf, time);
             });
+    }
+    void setThreadNum(int numThreads) {
+        server_.setThreadNum(numThreads);
     }
     void start() {
         server_.start();
@@ -47,18 +52,35 @@ private:
         conn->shutdown();
     }
 
-    TcpServerv3 server_;
+    T server_;
     EventLoop* loop_;
 };
 
-void test() {
+
+void testv4() {
     using namespace std;
 
     cout << "Connect and close" << endl;
 
+    EventLoopv2 loop;
+    InetAddress address(18000);
+    EchoServer<TcpServerv4> server(&loop, address, "tcpServer");
+    server.setThreadNum(3);
+    server.start();
+
+    LOG_INFO("server start on port: %d", 18000);
+
+    loop.loop();
+}
+
+void testv3() {
+    using namespace std;
+
+    cout << "Connect and close example" << endl;
+
     EventLoop loop;
     InetAddress address(18000);
-    EchoServer server(&loop, address, "tcpServer");
+    EchoServer<TcpServerv3> server(&loop, address, "tcpServer");
     server.start();
 
     LOG_INFO("server start on port: %d", 18000);
@@ -67,7 +89,9 @@ void test() {
 }
 
 int main() {
-    test();
+    // testv3();
+
+    testv4();
 
     return 0;
 }

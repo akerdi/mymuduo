@@ -8,8 +8,6 @@
 
 const int kPollTimeMs = 10000;
 
-__thread EventLoop* t_loopInThisThread = nullptr;
-
 EventLoop::EventLoop()
     : looping_(false)
     , quit_(false)
@@ -28,7 +26,6 @@ EventLoop::~EventLoop() {
     wakeupChannel_->disableAll();
     wakeupChannel_->remove();
     close(wakeupFd_);
-    t_loopInThisThread = NULL;
 }
 
 void EventLoop::loop() {

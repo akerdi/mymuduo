@@ -2,6 +2,7 @@
 #include "Logger.h"
 #include "Acceptor.h"
 #include "TcpConnection.h"
+#include "EventLoopThreadPool.h"
 
 #include <string.h>
 #include <string>
@@ -13,6 +14,8 @@ TcpServerv3::TcpServerv3(
     TcpServerOption option
 )
     : TcpServerv2(loop, listenAddr, nameArg, option)
+    , connectionCallback_()
+    , messageCallback_()
 {
     acceptor_->setNewConnectionCallback([this](int sockfd, const InetAddress& peerAddr) {
         this->newConnection(sockfd, peerAddr);
