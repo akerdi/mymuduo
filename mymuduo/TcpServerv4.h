@@ -17,6 +17,7 @@ public:
     void start() override;
 
     void setThreadInitCallback(const ThreadInitCallback& cb) { threadInitCallback_ = cb; }
+    void setWriteCompleteCallback(const mymuduo::Callbacks::WriteCompleteCallback& cb) { writeCompleteCallback_ = cb; }
 
     void newConnection(int sockfd, const InetAddress& peerAddr) override;
     void removeConnection(const TcpConnectionPtr& conn) override;
@@ -30,6 +31,8 @@ protected:
     ThreadInitCallback threadInitCallback_;
     // one loop per thread
     std::shared_ptr<EventLoopThreadPool> threadPool_;
+
+    mymuduo::Callbacks::WriteCompleteCallback writeCompleteCallback_;
 
 private:
     std::string getNextConnctionName();

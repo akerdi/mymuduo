@@ -2,7 +2,6 @@
 
 #include "noncopyable.h"
 #include "Timestamp.h"
-#include "CurrentThread.h"
 
 #include <memory>
 #include <atomic>
@@ -24,6 +23,7 @@ public:
     void quit();
 
     Timestamp pollReturnTime() const { return pollReturnTime_; }
+    virtual bool isInLoopThread() const { return true; }
     virtual void runInLoop(Functor cb) {};
     // 外部加入额外任务的生成者方法
     virtual void queueInLoop(Functor cb);

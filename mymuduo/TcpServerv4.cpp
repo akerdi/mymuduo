@@ -4,6 +4,7 @@
 #include "TcpConnection.h"
 #include "EventLoopThreadPool.h"
 #include "EventLoopv2.h"
+#include "TcpConnectionv2.h"
 
 #include <string>
 #include <string.h>
@@ -68,7 +69,7 @@ void TcpServerv4::newConnection(int sockfd, const InetAddress& peerAddr) {
     }
     InetAddress localAddr(local);
 
-    TcpConnectionPtr conn(new TcpConnection(
+    TcpConnectionPtr conn(new TcpConnectionv2(
         ioLoop,
         connName,
         sockfd,
@@ -81,6 +82,7 @@ void TcpServerv4::newConnection(int sockfd, const InetAddress& peerAddr) {
     conn->setCloseCallback([this](const TcpConnectionPtr& connPtr){
         this->removeConnection(connPtr);
     });
+    conn->setWriteCompleteCallback(writeCompleteCallback_);
     ioLoop->runInLoop([conn]() {
         conn->connectEstablished();
     });

@@ -22,7 +22,7 @@ public:
         const InetAddress& localAddr,
         const InetAddress& peerAddr
     );
-    ~TcpConnection();
+    virtual ~TcpConnection();
 
     EventLoop* getLoop() const { return loop_; }
     const std::string& name() const { return name_; }
@@ -30,22 +30,27 @@ public:
     const InetAddress& peerAddress() const { return peerAddr_; }
 
     bool connected() const { return state_ == kConnected; }
-    void send(const std::string& buf);
-    void shutdown();
+    virtual void send(const std::string& buf);
+    virtual void shutdown();
 
     void setConnectionCallback(const mymuduo::Callbacks::ConnectionCallback& cb) { connectionCallback_ = cb; }
     void setMessageCallback(const mymuduo::Callbacks::MessageCallback& cb) { messageCallback_ = cb; }
     void setCloseCallback(const mymuduo::Callbacks::CloseCallback& cb) { closeCallback_ = cb; }
+    virtual void setWriteCompleteCallback(const mymuduo::Callbacks::WriteCompleteCallback cb) {}
 
     void connectEstablished();
     void connectDestroyed();
 
-private:
+protected:
     enum StateE { kDisconnected, kConnecting, kConnected, kDisconnecting };
 
-    void handleRead(Timestamp receiveTime);
+    virtual void handleRead(Timestamp receiveTime);
+    virtual void handleWrite();
     void handleClose();
     void handleError();
+
+    virtual void sendInLoop(const void* message, size_t len);
+    virtual void shutdownInLoop();
 
     void setState(StateE state) { state_ = state; }
     EventLoop* loop_;

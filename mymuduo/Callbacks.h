@@ -6,6 +6,7 @@
 #include "Timestamp.h"
 
 class TcpConnection;
+class Buffer;
 using TcpConnectionPtr = std::shared_ptr<TcpConnection>;
 
 class EventLoop;
@@ -22,11 +23,12 @@ using ConnectionCallback = std::function<void(const TcpConnectionPtr&)>;
 using CloseCallback = std::function<void(const TcpConnectionPtr&)>;
 using MessageCallback = std::function<
         void(const TcpConnectionPtr&,
-            std::string& buffer,
+            Buffer* buffer,
             Timestamp
         )
     >;
-
+using WriteCompleteCallback = std::function<void(const TcpConnectionPtr&)>;
+using HighWaterMarkCallback = std::function<void(const TcpConnectionPtr&, size_t)>;
 
 
 

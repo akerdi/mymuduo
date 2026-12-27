@@ -16,6 +16,7 @@ TcpConnection::TcpConnection(
 )
     : loop_(loop)
     , name_(name)
+    , state_(kConnecting)
     , reading_(true)
     , socket_(new Socket(sockfd))
     , channel_(new Channel(loop, sockfd))
@@ -31,6 +32,7 @@ TcpConnection::TcpConnection(
     channel_->setErrorCallback([this]() {
         this->handleError();
     });
+    socket_->setKeepAlive(true);
 }
 
 TcpConnection::~TcpConnection() {
@@ -67,7 +69,7 @@ void TcpConnection::handleRead(Timestamp receiveTime) {
     if (n > 0) {
         inputBuffer_ = buf;
         LOG_INFO("%s - receive message: %s \n", __FUNCTION__, inputBuffer_.c_str());
-        messageCallback_(shared_from_this(), inputBuffer_, receiveTime);
+        // messageCallback_(shared_from_this(), inputBuffer_, receiveTime);
     } else if (n == 0) {
         handleClose();
     } else {
@@ -97,6 +99,10 @@ void TcpConnection::handleError() {
 
     LOG_ERROR("%s name: %s - SO_ERROR:%d", __FUNCTION__, name_, err);
 }
+
+void TcpConnection::handleWrite() {}
+void TcpConnection::sendInLoop(const void* message, size_t len) {}
+void TcpConnection::shutdownInLoop() {}
 
 void TcpConnection::send(const std::string& buf) {
     ssize_t nwrote = write(channel_->fd(), buf.c_str(), buf.length());

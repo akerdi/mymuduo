@@ -1,6 +1,7 @@
 #pragma once
 
 #include "EventLoop.h"
+#include "CurrentThread.h"
 
 class EventLoopv2 : public EventLoop {
 public:
@@ -11,7 +12,7 @@ public:
     void runInLoop(Functor cb) override;
     void queueInLoop(Functor cb) override;
 
-    bool isInLoopThread() const { return threadId_ == CurrentThread::tid(); }
+    bool isInLoopThread() const override { return threadId_ == CurrentThread::tid(); }
 
 protected:
 

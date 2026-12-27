@@ -6,6 +6,7 @@
 #include "Logger.h"
 #include "TcpConnection.h"
 #include "EventLoopv2.h"
+#include "Buffer.h"
 
 template<class T>
 class EchoServer {
@@ -22,7 +23,7 @@ public:
         });
         server_.setMessageCallback([this](
             const TcpConnectionPtr& conn,
-            std::string& buf,
+            Buffer* buf,
             Timestamp time) {
                 this->onMessage(conn, buf, time);
             });
@@ -46,10 +47,10 @@ private:
     }
     void onMessage(
         const TcpConnectionPtr& conn,
-        std::string& buf,
+        Buffer* buf,
         Timestamp time
     ) {
-        conn->send(buf);
+        conn->send(buf->rerieveAllAsString());
         conn->shutdown();
     }
 
