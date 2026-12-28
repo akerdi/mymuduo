@@ -42,7 +42,7 @@ public:
     void retrieveAll() {
         writerIndex_ = readerIndex_ = kCheapPrepend;
     }
-    std::string rerieveAllAsString() {
+    std::string retrieveAllAsString() {
         return retrieveAsString(readableBytes());
     }
     std::string retrieveAsString(size_t len) {

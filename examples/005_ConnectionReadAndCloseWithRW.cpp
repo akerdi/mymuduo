@@ -50,7 +50,7 @@ private:
         Buffer* buf,
         Timestamp time
     ) {
-        conn->send(buf->rerieveAllAsString());
+        conn->send(buf->retrieveAllAsString());
         conn->shutdown();
     }
 

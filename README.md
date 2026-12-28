@@ -41,6 +41,10 @@ mymuduo 是学习 muduo 库的学习项目.
 + [lesson 007](./lesson/007_OneloopPerThread.md)
     - One loop per thread
     - 实现了完整的多线程处理连接功能
++ [lesson 008](./lesson/008_RWLogic.md)
+    - 实现Buffer 类
+    - 实现TcpConnection read / write
+    - 实现TcpServer 业务
 
 ## ref
 

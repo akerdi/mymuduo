@@ -37,8 +37,8 @@ ssize_t Buffer::writeFd(int fd, int* saveErrno) {
     ssize_t n = ::write(fd, peek(), readableBytes());
     if (n < 0) {
         *saveErrno = errno;
+    } else {
+        retrieve(n);
     }
-
-
     return n;
 }

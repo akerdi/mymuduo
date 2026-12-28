@@ -39,8 +39,8 @@ void TcpConnectionv2::handleWrite() {
         int savedErrno = 0;
         ssize_t n = outputv2Buffer_.writeFd(socket_->fd(), &savedErrno);
         if (n > 0) {
-            outputv2Buffer_.retrieve(n);
             if (outputv2Buffer_.readableBytes() == 0) {
+                // 消费完所有数据, 则停止EPOLL_OUT 事件
                 channel_->disableWriting();
                 loop_->queueInLoop([this]() {
                     if (writeCompleteCallback_) writeCompleteCallback_(shared_from_this());
@@ -65,7 +65,20 @@ void TcpConnectionv2::sendInLoop(const void* message, size_t len) {
         LOG_ERROR("disconnected, give up writing");
         return;
     }
-    if (!channel_->isWriting() && outputv2Buffer_.readableBytes()) {
+    /**
+     * 说明当前不是写信号, 同时写缓冲区为空
+     * -> 直接发送
+     * + 发成功
+     *  -如果发送完全, 则完结; 没有发送完全, 转给LT 写信号
+     * + 发失败
+     *  - EAGAIN 错误: 将剩余未写完全放到 outputBuffer 中
+     *  - EPIPE || ECONNRRESET 错误: 啥也不做
+     */
+    // 
+    // + 发成功
+    
+    // 如果发送完全, 则完结; 没有发送完全, 转给LT 写信号
+    if (!channel_->isWriting() && outputv2Buffer_.readableBytes() == 0) {
         nwrote = ::write(socket_->fd(), message, len);
         if (nwrote >= 0) {
             remaining = len - nwrote;
