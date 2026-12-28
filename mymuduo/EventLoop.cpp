@@ -6,7 +6,7 @@
 
 #include <unistd.h>
 
-const int kPollTimeMs = 10000;
+const int kPollTimeMs = 30000;
 
 EventLoop::EventLoop()
     : looping_(false)
