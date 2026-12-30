@@ -8,4 +8,6 @@ fi
 
 # build
 
-cd `pwd`/build && cmake .. -DCMAKE_BUILD_TYPE=Debug && make
+cd `pwd`/build \
+    && cmake .. -DCMAKE_BUILD_TYPE=Debug -G Ninja \
+    && ninja

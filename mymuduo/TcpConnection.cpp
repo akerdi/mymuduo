@@ -97,7 +97,7 @@ void TcpConnection::handleError() {
         err = optval;
     }
 
-    LOG_ERROR("%s name: %s - SO_ERROR:%d", __FUNCTION__, name_, err);
+    LOG_ERROR("%s name: %s - SO_ERROR:%d", __FUNCTION__, name_.c_str(), err);
 }
 
 void TcpConnection::handleWrite() {}
